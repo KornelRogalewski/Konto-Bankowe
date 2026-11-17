@@ -20,15 +20,15 @@ namespace Konto_Bankowe
         };
         private readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
 
-        public void WrzucMonety(KontoBankowe konto, string WartoscMonety)
+        public void WrzucMonety(KontoBankowe konto, string monety)
         {
             int przyjeteMonety = 0;
             int odrzuconeMonety = 0;
-            string[] wartosciMonet = WartoscMonety.Split(' ');
 
+            string[] wartosciMonet = monety.Split(' ');
             foreach (string wartoscMonety in wartosciMonet)
             {
-                string ReplacedWartoscMonety = WartoscMonety.Replace(",", ".");
+                string ReplacedWartoscMonety = wartoscMonety.Replace(",", ".");
                 bool czyPrzyjeto = false;
                 bool czyUdanyParse = decimal.TryParse(ReplacedWartoscMonety, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal wartosc);
 
@@ -43,24 +43,31 @@ namespace Konto_Bankowe
                     {
                         if (wartosc == nominal)
                         {
-                            konto.Wplac(wartosc);
-                            Console.WriteLine($"moneta przyjęta ({wartosc})");
-                            czyPrzyjeto = true;
-                            przyjeteMonety++;
-
-                            _iloscMonet[nominal]++;
-                            // Console.WriteLine($"debug: ilosc przyjętych monet {nominal}: {_iloscMonet[nominal]}");
+                            if (_iloscMonet[nominal] < 10)
+                            {
+                                konto.Wplac(wartosc);
+                                Console.WriteLine($"moneta przyjęta ({wartosc})");
+                                czyPrzyjeto = true;
+                                przyjeteMonety++;
+                                _iloscMonet[nominal]++;
+                            }
+                            else
+                            {
+                                czyPrzyjeto = true;
+                                odrzuconeMonety++;
+                                Console.WriteLine($"moneta nie przyjęta ({wartosc}) - limit osiągnięty");
+                            }
                         }
                     }
-                    if (czyPrzyjeto == false)
+                    if (!czyPrzyjeto)
                     {
                         odrzuconeMonety++;
                         Console.WriteLine($"moneta nie przyjęta ({wartosc})");
                     }
                 }
-                Console.WriteLine($"Przyjęto {przyjeteMonety} monety");
-                Console.WriteLine($"Odrzucono {odrzuconeMonety} monety");
             }
+            Console.WriteLine($"Przyjęto {przyjeteMonety} monety");
+            Console.WriteLine($"Odrzucono {odrzuconeMonety} monety");
         }
         public void PokazMonety()
         {
@@ -73,47 +80,6 @@ namespace Konto_Bankowe
             decimal wartosc;
             wartosc = (_iloscMonet[5] * 5) + (_iloscMonet[2] * 2) + (_iloscMonet[1] * 1) + (_iloscMonet[0.5m] * 0.5m) + (_iloscMonet[0.2m] * 0.2m) + (_iloscMonet[0.1m] * 0.1m);
             Console.WriteLine($"Wartość wszystkich monet: {wartosc} zł");
-        }
-
-        public void WrzucMonety2(KontoBankowe konto, string monety)
-        {
-            int przyjeteMonety = 0;
-            int odrzuconeMonety = 0;
-
-            string[] wartosciMonet = monety.Split(' ');
-            foreach (string wartoscMonety in wartosciMonet)
-            {
-                Console.WriteLine($"debug: odczytano monetę ({wartoscMonety})");
-                string ReplacedWartoscMonety = wartoscMonety.Replace(",", ".");
-                bool czyPrzyjeto = false;
-                bool czyUdanyParse = decimal.TryParse(ReplacedWartoscMonety, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal wartosc);
-
-                if (!czyUdanyParse)
-                {
-                    Console.WriteLine("Nieudany odczyt monety");
-                    odrzuconeMonety++;
-                }
-                else 
-                {
-                    foreach (decimal nominal in _przyjmowaneMonety)
-                    {
-                        if (wartosc == nominal)
-                        {
-                            konto.Wplac(wartosc);
-                            Console.WriteLine($"moneta przyjęta ({wartosc})");
-                            czyPrzyjeto = true;
-                            przyjeteMonety++;
-                        }
-                    }
-                    if (czyPrzyjeto == false)
-                    {
-                        odrzuconeMonety++;
-                        Console.WriteLine($"moneta nie przyjęta ({wartosc})");
-                    }
-                }
-            }
-            Console.WriteLine($"Przyjęto {przyjeteMonety} monety");
-            Console.WriteLine($"Odrzucono {odrzuconeMonety} monety");
         }
     }
 }
