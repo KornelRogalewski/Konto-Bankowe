@@ -18,7 +18,7 @@ namespace Konto_Bankowe
             { 0.2m, 0 },
             { 0.1m, 0 }
         };
-        private readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
+        public readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
 
         public void WrzucMonety(KontoBankowe konto, string monety)
         {

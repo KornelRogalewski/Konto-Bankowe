@@ -33,7 +33,18 @@ namespace Konto_Bankowe
         }
         //public string HistoriaWplat()
         //{
-            
+
         //}
+        public void Wyplac(decimal kwota)
+        {
+            if (kwota > _saldo)
+            {
+                Console.WriteLine("error");
+            }
+            else
+            {
+                _saldo -= kwota;
+            }
+        }
     }
 }

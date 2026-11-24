@@ -9,6 +9,7 @@ namespace Konto_Bankowe
             KontoBankowe kontoBankowe = new KontoBankowe();
 
             Automat automat = new Automat();
+            Bankomat bankomat = new Bankomat();
 
             automat.WrzucMonety(kontoBankowe, "2");
             automat.WrzucMonety(kontoBankowe, "0.5");
@@ -30,6 +31,16 @@ namespace Konto_Bankowe
             automat.WrzucMonety(kontoBankowe3, "2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2");
             Console.WriteLine(kontoBankowe3.StanKonta());
             automat.PokazMonety();
+
+            bankomat.ZaladujMonety(2, 10);
+            bankomat.ZaladujMonety(5, 7);
+            bankomat.ZaladujMonety(0.2m, 5);
+            bankomat.Wypłac(kontoBankowe3, 13);
+            bankomat.Wypłac(kontoBankowe3, 100);
+            bankomat.Wypłac(kontoBankowe2, 3);
+
+            Console.WriteLine(kontoBankowe3.StanKonta());
+            bankomat.PokazMonety();
         }
     }
 }
