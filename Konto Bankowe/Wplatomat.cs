@@ -1,0 +1,67 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Xml.Schema;
+
+namespace Konto_Bankowe
+{
+    internal class Wplatomat : Automat
+    {
+        protected override string Nazwa
+        {
+            get { return "Wplatomat"; }
+        }
+
+        public void WrzucMonety(KontoBankowe konto, string monety)
+        {
+            int przyjeteMonety = 0;
+            int odrzuconeMonety = 0;
+
+            string[] wartosciMonet = monety.Split(' ');
+            foreach (string wartoscMonety in wartosciMonet)
+            {
+                string ReplacedWartoscMonety = wartoscMonety.Replace(",", ".");
+                bool czyPrzyjeto = false;
+                bool czyUdanyParse = decimal.TryParse(ReplacedWartoscMonety, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal wartosc);
+
+                if (!czyUdanyParse)
+                {
+                    Console.WriteLine("Nieudany odczyt monety");
+                    odrzuconeMonety++;
+                }
+                else
+                {
+                    foreach (decimal nominal in _przyjmowaneMonety)
+                    {
+                        if (wartosc == nominal)
+                        {
+                            if (_iloscMonet[nominal] < 10)
+                            {
+                                konto.Wplac(wartosc);
+                                Console.WriteLine($"moneta przyjęta ({wartosc})");
+                                czyPrzyjeto = true;
+                                przyjeteMonety++;
+                                _iloscMonet[nominal]++;
+                            }
+                            else
+                            {
+                                czyPrzyjeto = true;
+                                odrzuconeMonety++;
+                                Console.WriteLine($"moneta nie przyjęta ({wartosc}) - limit osiągnięty");
+                            }
+                        }
+                    }
+                    if (!czyPrzyjeto)
+                    {
+                        odrzuconeMonety++;
+                        Console.WriteLine($"moneta nie przyjęta ({wartosc})");
+                    }
+                }
+            }
+            Console.WriteLine($"Przyjęto {przyjeteMonety} monety");
+            Console.WriteLine($"Odrzucono {odrzuconeMonety} monety");
+        }
+    }
+}

@@ -2,35 +2,45 @@
 
 namespace Konto_Bankowe
 {
-    internal class Program
+    internal class Program // : Automat
     {
+        //protected override string Nazwa
+        //{
+        //    get { return "Program"; }
+        //}
         static void Main(string[] args)
         {
             KontoBankowe kontoBankowe = new KontoBankowe();
 
-            Automat automat = new Automat();
+            Wplatomat wplatomat = new Wplatomat();
             Bankomat bankomat = new Bankomat();
 
-            automat.WrzucMonety(kontoBankowe, "2");
-            automat.WrzucMonety(kontoBankowe, "0.5");
-            automat.WrzucMonety(kontoBankowe, "0,2");
-            automat.WrzucMonety(kontoBankowe, "3");
-            automat.WrzucMonety(kontoBankowe, "dwa");
+            wplatomat.WrzucMonety(kontoBankowe, "2");
+            wplatomat.WrzucMonety(kontoBankowe, "0.5");
+            wplatomat.WrzucMonety(kontoBankowe, "0,2");
+            wplatomat.WrzucMonety(kontoBankowe, "3");
+            wplatomat.WrzucMonety(kontoBankowe, "dwa");
             Console.WriteLine(kontoBankowe.StanKonta());
             Console.WriteLine(kontoBankowe.Numer());
-            automat.PokazMonety();
+            wplatomat.PokazMonety();
+
+            Console.WriteLine("\n ######################################################\n");
 
             KontoBankowe kontoBankowe2 = new KontoBankowe();
             Console.WriteLine(kontoBankowe2.Numer());
-            automat.WrzucMonety(kontoBankowe2, "5 2 abc 0.5 3");
+            wplatomat.WrzucMonety(kontoBankowe2, "5 2 abc 0.5 3");
             Console.WriteLine(kontoBankowe2.StanKonta());
-            automat.PokazMonety();
+            wplatomat.PokazMonety();
+
+            Console.WriteLine("\n ######################################################\n");
 
             KontoBankowe kontoBankowe3 = new KontoBankowe();
             Console.WriteLine(kontoBankowe3.Numer());
-            automat.WrzucMonety(kontoBankowe3, "2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2");
+            wplatomat.WrzucMonety(kontoBankowe3, "2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2");
             Console.WriteLine(kontoBankowe3.StanKonta());
-            automat.PokazMonety();
+            wplatomat.PokazMonety();
+
+            Console.WriteLine("\n ######################################################\n");
 
             bankomat.ZaladujMonety(2, 10);
             bankomat.ZaladujMonety(5, 7);

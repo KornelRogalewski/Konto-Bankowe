@@ -31,10 +31,6 @@ namespace Konto_Bankowe
         {
             return ($"Saldo Konta: {_saldo} zł.");
         }
-        //public string HistoriaWplat()
-        //{
-
-        //}
         public void Wyplac(decimal kwota)
         {
             if (kwota > _saldo)
